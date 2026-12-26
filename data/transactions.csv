@@ -1,0 +1,19 @@
+transaction_id,customer_id,date,amount,direction,other_party
+T001,C001,2026-12-01,900,in,Parents
+T002,C001,2026-12-02,450,out,Rent
+T003,C001,2026-12-10,1900,in,J Carter
+T004,C001,2026-12-10,2100,in,M Osei
+T005,C001,2026-12-11,1800,in,L Novak
+T006,C001,2026-12-11,5600,out,Overseas transfer
+T007,C002,2026-12-01,2400,in,NHS salary
+T008,C002,2026-12-02,850,out,Rent
+T009,C002,2026-12-05,120,out,Groceries
+T010,C003,2026-12-03,1500,in,Shop sales
+T011,C003,2026-12-17,1700,in,Shop sales
+T012,C003,2026-12-10,900,out,Supplier
+T013,C004,2026-12-04,1500,in,Pension
+T014,C004,2026-12-08,95,out,Electricity
+T015,C004,2026-12-09,60,out,Phone bill
+T016,C005,2026-12-01,3500,in,Salary
+T017,C005,2026-12-02,1200,out,Rent
+T018,C005,2026-12-12,200,out,Restaurant
