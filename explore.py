@@ -23,3 +23,8 @@ alerts = report[(report["ratio"] > 2) & (report["out_share"] > 0.8)]
 print(report[["name", "monthly_income", "amount", "ratio", "out_share"]])
 print("ALERTS:")
 print(alerts[["name", "occupation", "amount", "ratio", "out_share"]])
+
+for _, customer in alerts.iterrows():
+    evidence = transactions[transactions["customer_id"] == customer["customer_id"]]
+    print(f"\nEvidence for {customer['name']}:")
+    print(evidence[["transaction_id", "date", "amount", "direction", "other_party"]])
