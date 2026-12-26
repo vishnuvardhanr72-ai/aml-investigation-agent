@@ -11,8 +11,15 @@ report = customers.merge(totals, on="customer_id")
 
 report["ratio"] = report["amount"] / report["monthly_income"]
 
-alerts = report[report["ratio"] > 2]
+money_out = transactions[transactions["direction"] == "out"]
+out_totals = money_out.groupby("customer_id")["amount"].sum().reset_index()
+out_totals = out_totals.rename(columns={"amount": "amount_out"})
 
-print(report[["name", "monthly_income", "amount", "ratio"]])
+report = report.merge(out_totals, on="customer_id", how="left")
+report["out_share"] = report["amount_out"] / report["amount"]
+
+alerts = report[(report["ratio"] > 2) & (report["out_share"] > 0.8)]
+
+print(report[["name", "monthly_income", "amount", "ratio", "out_share"]])
 print("ALERTS:")
-print(alerts[["name", "occupation", "amount", "ratio"]])
+print(alerts[["name", "occupation", "amount", "ratio", "out_share"]])
