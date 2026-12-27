@@ -1,0 +1,21 @@
+customer_id,name,occupation,monthly_income,account_opened,suspicious
+C101,Lena Fox,Student,800,2026-08-12,yes
+C102,Owen Price,Unemployed,400,2026-09-01,yes
+C103,Maya Lowe,Waiter,1500,2024-02-10,yes
+C104,Jonas Webb,Student,700,2025-10-05,yes
+C105,Tara Singhal,Cleaner,1300,2023-05-19,yes
+C106,Felix Burton,Driver,1900,2026-07-22,yes
+C107,Nina Harlow,Student,850,2025-01-30,yes
+C108,Marcus Boyle,Sales manager,4200,2018-11-02,yes
+C109,Grace Holt,Teacher,2600,2015-04-11,no
+C110,Peter Lang,Retired,1400,1999-07-08,no
+C111,Aisha Karim,Doctor,4500,2016-09-23,no
+C112,Tom Ridley,Plumber,2900,2017-03-15,no
+C113,Hannah Cole,Engineer,3300,2019-06-27,no
+C114,Ben Archer,Student,900,2025-09-14,no
+C115,Ruth Mercer,Accountant,3600,2012-12-01,no
+C116,Kieran Doyle,Chef,2100,2020-08-19,no
+C117,Sofia Lind,Designer,2700,2021-02-03,no
+C118,Daniel Frost,Student,950,2024-09-20,no
+C119,Imogen Park,Nurse,2400,2018-01-16,no
+C120,Leo Vance,Shop owner,3000,2014-10-30,no
