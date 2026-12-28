@@ -1,0 +1,31 @@
+customer_id,name,occupation,monthly_income,account_opened,suspicious
+C201,Callum Reeve,Student,750,2026-08-30,yes
+C202,Priya Nolan,Shop assistant,1450,2023-03-11,yes
+C203,Aaron Tate,Unemployed,420,2025-11-20,yes
+C204,Beth Lomax,Student,900,2026-09-18,yes
+C205,Gareth Pell,Builder,2800,2015-05-04,yes
+C206,Mina Castell,Cafe owner,2500,2024-06-15,yes
+C207,Joel Harker,Driver,1900,2020-10-02,yes
+C208,Tessa Quinn,Student,820,2026-07-09,yes
+C209,Owen Bright,Retired,1300,2001-02-22,yes
+C210,Dina Marsh,Receptionist,1700,2022-12-05,yes
+C211,Laura Penn,Nurse,2300,2017-08-14,no
+C212,Imran Sayle,Engineer,3400,2018-01-30,no
+C213,Rosie Hart,Teacher,2600,2019-09-09,no
+C214,Dominic Shaw,Electrician,2900,2016-04-27,no
+C215,Ellen Frith,Retired,1500,1996-03-03,no
+C216,Zack Munro,Student,880,2026-09-12,no
+C217,Helen Cray,Manager,4100,2013-07-19,no
+C218,Ravi Colton,Chef,2100,2021-05-25,no
+C219,Megan Ives,Freelance writer,2000,2020-02-17,no
+C220,Stuart Bell,Accountant,3700,2010-11-11,no
+C221,Chloe Wade,Student,920,2024-09-21,no
+C222,Nathan Grey,Warehouse worker,1800,2022-06-08,no
+C223,Amira Voss,Doctor,4700,2015-10-16,no
+C224,Paul Denby,Taxi driver,2200,2014-01-07,no
+C225,Sian Rowe,Office worker,2000,2019-12-13,no
+C226,Victor Hume,Retired,1600,1999-05-29,no
+C227,Kayla Stone,Hairdresser,1750,2023-08-02,no
+C228,Lewis Orr,Gardener,1600,2018-03-20,no
+C229,Yasmin Clay,Solicitor,4300,2012-09-01,no
+C230,Finn Abbott,Student,860,2026-09-25,no

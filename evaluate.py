@@ -1,9 +1,13 @@
+import sys
+
 import pandas as pd
 
 from detect import build_report, find_alerts
 
-customers = pd.read_csv("data/test_customers.csv")
-transactions = pd.read_csv("data/test_transactions.csv")
+# "python evaluate.py" uses the old test files, "python evaluate.py new" uses the new ones
+files = "new" if "new" in sys.argv else "test"
+customers = pd.read_csv(f"data/{files}_customers.csv")
+transactions = pd.read_csv(f"data/{files}_transactions.csv")
 
 report = build_report(customers, transactions)
 alerts = find_alerts(report)

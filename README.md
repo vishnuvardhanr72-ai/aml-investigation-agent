@@ -30,13 +30,17 @@ outside AI service.
 
 ## Results
 
-| Test | Result |
-|---|---|
-| Finding suspicious customers (20 made-up customers) | 17 right (85%), 7 of 8 suspicious customers caught |
-| AI choosing the reason for a payment (12 made-up names) | 12 right |
+| Test | Correct | Suspicious caught | False alarms |
+|---|---|---|---|
+| 20 customers I used to adjust the rule | 17 (85%) | 7 of 8 | 2 |
+| 30 new customers, rule not changed | 22 (73%) | 7 of 10 | 5 |
 
-Both tests are small. Run `python evaluate.py` and `python test_ai.py` to
-check them.
+The second row is the fairer score. Flagging nobody would score 67% on it, so
+the number caught and the false alarms matter more than the percentage.
+
+The AI chose the right reason for 12 of 12 made-up payment names.
+
+To check: `python evaluate.py`, `python evaluate.py new` and `python test_ai.py`.
 
 ## What I learned
 
@@ -64,14 +68,14 @@ streamlit run app.py
 
 ## Limits
 
-- The tests are small, and I adjusted the rule using the same 20 customers,
-  so the score on new customers may be lower.
-- Two normal customers are still flagged: a car sale and a group trip.
+- The tests are small and use made-up customers, so real results may differ.
+- The rule misses small amounts and people who keep most of the money.
+- It flags some normal events, such as a house deposit or parents paying rent.
 - A payment name can be false. "Car sale" is a clue, not proof.
 - The tool only knows the types of income I listed, such as "Salary".
 
 ## Next steps
 
-- Test on new customers the rule has not seen
+- Reduce false alarms, then test again on another new set of customers
 - Compare the small local model with a stronger one
 - Ask people who work in AML for feedback
