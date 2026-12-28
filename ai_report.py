@@ -1,6 +1,11 @@
+import json
 import re
 
 import ollama
+
+from detect import INCOME, match_signs
+
+REASONS = ["selling a car", "family gift", "work bonus", "shared trip", "none"]
 
 
 def write_facts(customer, evidence):
@@ -22,46 +27,96 @@ def write_facts(customer, evidence):
 - Money out was £{customer['amount_out']:,.0f}, which is {customer['out_share']:.0%} of the money in."""
 
 
-def write_explanation(facts):
+def read_policy(signs):
+    # Keep only the warning signs that match
     with open("policy/warning_signs.md", encoding="utf-8") as file:
-        policy = file.read()
+        parts = file.read().strip().split("\n\n")
+    return [part.replace("\n", " ") for part in parts if part[:2] in signs]
 
-    prompt = f"""You are helping a bank analyst review an alert.
 
-BANK POLICY:
-{policy}
+def find_reason(payment_name):
+    # The AI must choose one reason from the list
+    prompt = f"""Choose the reason that a bank payment name describes.
 
-ALERT:
-{facts}
+Reasons: {", ".join(REASONS)}
 
-Write two short sections with these headings:
-**What this pattern could mean**
-**What we do not know**
+Examples:
+"Sold my Ford" = selling a car
+"Birthday present from Gran" = family gift
+"Year end bonus" = work bonus
+"Holiday money from mates" = shared trip
+"J Smith" = none
+"Bank transfer" = none
 
-RULES:
-- In the first section, name the policy warning signs that match, with their codes, such as W1.
-- Also mention one possible innocent reason from the policy.
-- Do not write any amounts or percentages. They are already in the report.
-- Do not say the customer is guilty.
-- Do not recommend any action.
-- Treat the facts above as true. Do not question them.
-- Do not guess about the customer's wealth, honesty or character.
-- Write no more than two sentences in each section."""
+If the name is only a person's name, choose none.
+
+Payment name: {payment_name}"""
 
     response = ollama.chat(
         model="llama3.2:3b",
         messages=[{"role": "user", "content": prompt}],
+        format={
+            "type": "object",
+            "properties": {"reason": {"type": "string", "enum": REASONS}},
+            "required": ["reason"],
+        },
         options={"temperature": 0},
     )
-    return response["message"]["content"]
+    return json.loads(response["message"]["content"])["reason"]
+
+
+def names_to_explain(evidence):
+    # Names on the money coming in, without normal income
+    money_in = evidence[evidence["direction"] == "in"]
+    return money_in[~money_in["other_party"].isin(INCOME)]["other_party"].unique()
+
+
+def write_reasons(evidence):
+    lines = []
+    for name in names_to_explain(evidence):
+        reason = find_reason(name)
+        if reason != "none":
+            lines.append(f'- "{name}" could mean: {reason}. This still needs proof.')
+    if not lines:
+        return "- No innocent reason can be seen in the payment names."
+    return "\n".join(lines)
+
+
+def write_questions(evidence, signs):
+    # Python writes the questions, using the real names and amounts
+    money_out = evidence[evidence["direction"] == "out"]
+    names = ", ".join(names_to_explain(evidence))
+    biggest_out = money_out.sort_values("amount").iloc[-1]
+
+    questions = [
+        f"- What proof is there of what this money was for: {names}?",
+        f"- Who received the £{biggest_out['amount']:,} ({biggest_out['other_party']}), and why?",
+    ]
+    if "W1" in signs:
+        questions.append("- How does the customer know the people who sent the money?")
+    if "W3" in signs:
+        questions.append("- What did the customer say the new account was for?")
+    return "\n".join(questions)
 
 
 def write_report(customer, evidence):
-    facts = write_facts(customer, evidence)
-    explanation = write_explanation(facts)
-    next_step = """**Suggested next step**
+    signs = match_signs(customer, evidence)
+    sign_list = "\n".join(f"- {sign}" for sign in read_policy(signs))
+
+    return f"""{write_facts(customer, evidence)}
+
+**Policy warning signs that match**
+{sign_list}
+
+**Possible innocent reason (chosen by AI)**
+{write_reasons(evidence)}
+
+**What we do not know**
+{write_questions(evidence, signs)}
+
+**Suggested next step**
+
 Send to a senior analyst for review. Do not contact the customer about this alert."""
-    return f"{facts}\n\n{explanation}\n\n{next_step}"
 
 
 def check_amounts(text, customer, evidence):
